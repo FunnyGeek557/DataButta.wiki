@@ -50,7 +50,7 @@ Welcome to the **DataButta** wiki! **Refer** [DataButta](http://databutta.livebl
    <value>{yarn.resourcemanager.hostname}:8032</value>
    </property>
 
-vi etc/hadoop/hdfs-site.xml
+    vi etc/hadoop/hdfs-site.xml
 
     <property>
     <name>dfs.namenode.name.dir</name>
@@ -61,32 +61,53 @@ vi etc/hadoop/hdfs-site.xml
     <value>/home/username/hadoop2-dir/datanode-dir</value>
     </property>
 
-vi etc/hadoop/mapred-site.xml
+    vi etc/hadoop/mapred-site.xml
   
    <property>
    <name>mapreduce.framework.name</name>
    <value>yarn</value>
    </property>
 
- vi etc/hadoop/hadoop-env.sh
+  vi etc/hadoop/hadoop-env.sh
   export JAVA_HOME=/home/username/jdk1.8.0_45
 
-vi etc/hadoop/mapred-env.sh
-export JAVA_HOME=/home/username/jdk1.8.0_ 45
+  vi etc/hadoop/mapred-env.sh
+  export JAVA_HOME=/home/username/jdk1.8.0_ 45
 
-vi etc/hadoop/yarn-env.sh
-export JAVA_HOME=/home/username/jdk1.8.0_45
+  vi etc/hadoop/yarn-env.sh
+  export JAVA_HOME=/home/username/jdk1.8.0_45
 
-vi etc/hadoop/slaves
-localhost
+  vi etc/hadoop/slaves
+  localhost
 
-Install the ssh key
+  Install the ssh key
 
-. sudo apt-get install openssh-server
-. ssh-keygen -t rsa
-. cd .ssh
-. ls
-. cat id_rsa.pub >> authorized_keys (copy the .pub)
-. ssh localhost
+  sudo apt-get install openssh-server
+  ssh-keygen -t rsa
+  cd .ssh
+  ls
+  cat id_rsa.pub >> authorized_keys (copy the .pub)
+  ssh localhost
 
+3. Format NameNode
 
+   cd hadoop-2.9.1
+   bin/hadoop namenode -format (Your Hadoop File System Ready) 
+
+4. Start All Hadoop Related Services
+
+   sbin/start-all.sh
+
+   Below daemon will start:
+   NameNode
+   DataNode
+   SecondaryNameNode
+   ResourceManager
+   NodeManager
+
+   (check the Browser Web GUI )
+   NameNode - http://localhost:50070/
+   Resource Manager - http://localhost:8088/
+
+5. Stop All Hadoop and Yarn Related Services
+   sbin/stop-all.sh 
