@@ -26,7 +26,7 @@ DATANODE ----> slaves
 NODEMANGER ----> slaves & yarn-site.xml
 
 
- vi etc/hadoop/core-site.xml
+vi etc/hadoop/core-site.xml
 
 <property>
 <name>fs.default.name</name>
@@ -79,7 +79,7 @@ export JAVA_HOME=/home/username/jdk1.8.0_ 45
  vi etc/hadoop/yarn-env.sh
 export JAVA_HOME=/home/username/jdk1.8.0_45
 
- vi etc/hadoop/slaves
+vi etc/hadoop/slaves
 localhost
 
 Install the ssh key
