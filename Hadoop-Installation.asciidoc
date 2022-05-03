@@ -1,0 +1,17 @@
+Welcome to the **DataButta** wiki! **Refer** [DataButta](http://databutta.liveblog365.com/hadoop/)
+
+ 1. Download Hadoop and Java
+
+    tar -zxvf hadoop-2.9.1.tar.gz (Extract the tar file)
+    tar -zxvf jdk-8u45-linux-x64.tar (Extract the tar file)
+    
+    sudo apt-get install vim (Install USER Friendly Editer) 
+    
+    vi .bashrc (Set the java Path in your Home Path)
+    
+    export JAVA_HOME=/home/username/jdk1.8.0_45
+    export PATH=HOME/bin:JAVA_HOME/bin:PATH
+    
+    source .bashrc (Execute the bashrc file)
+    echo JAVA_HOME (Check the java path)
+
